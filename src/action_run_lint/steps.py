@@ -107,6 +107,10 @@ def _is_list(value: object) -> TypeGuard[list[Any]]:
 
 
 def judge(root: Path, path: str, action: object) -> list[Finding]:
+    """Every finding for `action`, the parsed document of the action file at
+    `path`, which is relative to `root`, the repository root. Each script a
+    step calls is looked up beside that file on disk and must lie inside
+    `root`. An action that is not composite has none."""
     if not _is_mapping(action):
         return [Finding(path, "-", "the file is not an action mapping")]
     runs = action.get("runs")
