@@ -80,6 +80,26 @@ inherits, ahead of the standard library: leave out any entry naming the
 repository being judged, or a file there named like a module the lint imports
 runs in its place.
 
+### As a library
+
+Install from this source checkout.
+
+```sh
+python3 -m pip install .
+```
+
+Pass `judge` the checkout's root as a `Path`, the action file's path relative
+to that root and resolving inside it, and the parsed document. Supply one
+JSON-compatible document per file, equivalent to what the command decodes
+from `yq` after alias expansion. Preserve scalar types, so a bare boolean in
+`run` stays a boolean. Treat parse failures as lint failures before calling
+the judge. The judge checks the script files in the checkout and returns the
+findings the command reports for that action.
+
+```python
+from action_run_lint import judge
+```
+
 ## Which form to use
 
 When a run is cancelled, the runner signals one process: the shell it started

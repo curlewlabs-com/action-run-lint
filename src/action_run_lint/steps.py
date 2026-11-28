@@ -107,6 +107,13 @@ def _is_list(value: object) -> TypeGuard[list[Any]]:
 
 
 def judge(root: Path, path: str, action: object) -> list[Finding]:
+    """Return findings for `action`, the parsed document of the file at `path`.
+
+    Supply the checkout root as `root` and a repository-relative `path` that
+    resolves inside it. Use the path as named in the checkout so script lookup
+    starts in that directory, including when the action file is a symlink.
+    Scripts must be executable regular files inside `root`. Step checks run
+    when `runs.using` is `composite`, ignoring case."""
     if not _is_mapping(action):
         return [Finding(path, "-", "the file is not an action mapping")]
     runs = action.get("runs")

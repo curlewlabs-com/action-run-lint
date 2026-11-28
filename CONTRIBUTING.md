@@ -32,10 +32,10 @@ repository shares (ruff, shellcheck, actionlint and others) through the
 - **One accepted call.** The plain call and its `exec` twin, which a script
   needs to receive the runner's cancel signal, are the only forms. A new form,
   like an option, is added only for a user who cannot use the lint without it.
-- **Read the parsed document.** Actions are read through `yq`, never by a text
-  pattern over the source.
-- **Standard library only at runtime.** `git` and `yq` are the only other
-  requirements.
+- **Read the parsed document.** The command parses actions with `yq`. Library
+  callers supply parsed documents to the judge.
+- **Standard library only for the judge.** The command also needs `git` and
+  `yq` to discover and parse files.
 - **The action's steps call scripts.** Each `run:` in `action.yml` is one call
   of an executable file in this repository, so shellcheck reads all of the shell
   the action runs.
