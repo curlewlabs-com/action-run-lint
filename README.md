@@ -60,9 +60,11 @@ As a GitHub Action, after a checkout. Pin it by commit:
 
 Then shellcheck the scripts as you would any others.
 
-As a command, from inside a repository, with `git` and
+### As a command
+
+Run from inside a repository with `git` and
 [mikefarah's yq](https://github.com/mikefarah/yq) on `PATH` (GitHub's Linux and
-macOS runner images ship both):
+macOS runner images ship both).
 
 ```sh
 pip install git+https://github.com/curlewlabs-com/action-run-lint@v0.3.0
@@ -82,7 +84,8 @@ runs in its place.
 
 ### As a library
 
-Install from this source checkout.
+Use the [pinned install command](#as-a-command) for the released version. For
+a source checkout, install from its root.
 
 ```sh
 python3 -m pip install .
