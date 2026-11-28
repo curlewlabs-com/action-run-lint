@@ -66,8 +66,11 @@ Run from inside a repository with `git` and
 [mikefarah's yq](https://github.com/mikefarah/yq) on `PATH` (GitHub's Linux and
 macOS runner images ship both).
 
+Replace `<tag>` with the tag shown on the
+[latest release page](https://github.com/curlewlabs-com/action-run-lint/releases/latest).
+
 ```sh
-pip install git+https://github.com/curlewlabs-com/action-run-lint@v0.3.0
+pip install 'git+https://github.com/curlewlabs-com/action-run-lint@<tag>'
 action-run-lint                  # every tracked action.yml and action.yaml
 action-run-lint save/action.yml  # just this one
 ```
@@ -84,8 +87,8 @@ runs in its place.
 
 ### As a library
 
-Use the [pinned install command](#as-a-command) for the released version. For
-a source checkout, install from its root.
+Use the [Git install command](#as-a-command) for a release. For a source
+checkout, install from its root.
 
 ```sh
 python3 -m pip install .
