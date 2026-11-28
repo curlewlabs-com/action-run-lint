@@ -142,9 +142,9 @@ case:
   `../lib/save.sh` from `save/action.yml` is fine; `missing/../lib/save.sh` is
   not.
 
-Steps with `uses:`, and actions that are not composite, pass. Each file is
-parsed by `yq` with anchors and aliases expanded, so a step is judged as GitHub
-reads it.
+Steps with `uses:`, and actions that are not composite, pass. The command
+parses each file with `yq` and expands anchors and aliases before passing the
+parsed document to the judge.
 
 ## License
 
