@@ -1,8 +1,10 @@
 """Check that every composite action step runs one script file. See the README.
 
-There are two interfaces. The command (cli.py) finds a repository's actions and
-parses them with yq. A caller that parses with its own tools calls the judge
-instead, steps.judge, imported from here as `judge`.
+The command (cli.py) finds a repository's actions and parses them with yq.
+Library callers import `judge` here and supply one JSON-compatible document
+per file, equivalent to what the command decodes from yq after alias
+expansion, with scalar types preserved. Treat parse errors as lint failures
+before invoking the judge. See `judge` for the checkout and path requirements.
 """
 
 import sys

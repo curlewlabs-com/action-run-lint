@@ -74,19 +74,31 @@ It prints one line per finding and exits 1 on any. It also exits 1, with the
 reason on stderr, when it could not run (no `git` or `yq`, a file `yq` cannot
 parse), so a lint that did not run never reads as clean.
 
-As a library, for a caller that parses actions with its own tools: `judge`
-takes the repository root, an action file's path relative to it, and that
-file's parsed document, and returns what the command reports for the file.
-
-```python
-from action_run_lint import judge
-```
-
 The action imports from its own package alone, whatever `PYTHONPATH` the job
 sets. The command, like any Python program, imports through the `PYTHONPATH` it
 inherits, ahead of the standard library: leave out any entry naming the
 repository being judged, or a file there named like a module the lint imports
 runs in its place.
+
+### As a library
+
+Install from this source checkout.
+
+```sh
+python3 -m pip install .
+```
+
+Pass `judge` the checkout's root as a `Path`, the action file's path relative
+to that root and resolving inside it, and the parsed document. Supply one
+JSON-compatible document per file, equivalent to what the command decodes
+from `yq` after alias expansion. Preserve scalar types, so a bare boolean in
+`run` stays a boolean. Treat parse failures as lint failures before calling
+the judge. The judge checks the script files in the checkout and returns the
+findings the command reports for that action.
+
+```python
+from action_run_lint import judge
+```
 
 ## Which form to use
 
